@@ -1,23 +1,634 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
+
+  <!-- Structured Data Markup (JSON-LD) for SEO Snippets -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "치과보험금액 비교 사이트",
+      "url": "https://yourdomain.com",
+      "areaServed": "대한민국 전역",
+      "provider": {
+        "@type": "Organization",
+        "name": "치아보험 비교 전문가 그룹",
+        "url": "https://yourdomain.com"
+      },
+      "description": "2026년 최신 치과보험금액과 치아보험 가격을 투명하게 비교 분석하여 고객님께 맞는 최적의 보험 상품을 찾아드립니다. 임플란트, 크라운, 충치 치료 등 비급여 치료의 높은 비용을 대비하는 현명한 방법을 제안합니다.",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "주요 치아보험 상품 비교",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "실속형 치아보험"
+            },
+            "description": "낮은 월 보험료로 기본적인 충치 및 스케일링 보장에 중점을 둔 상품. 임플란트, 크라운 보장이 적거나 없는 실속형 상품입니다."
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "표준형 치아보험"
+            },
+            "description": "가장 많은 고객이 선택하는 표준 상품으로, 충치, 크라운, 임플란트 등 주요 비급여 항목에 대한 적절한 보장 한도와 합리적인 치과보험금액으로 구성됩니다."
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "프리미엄 보장형 치아보험"
+            },
+            "description": "높은 월 보험료를 지불하지만 임플란트 보장 한도가 높고, 면책 기간과 감액 기간이 짧아 집중적인 치과 치료를 대비하는 분들에게 적합한 상품입니다."
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "어린이 치아보험"
+            },
+            "description": "성인 치아보험과 달리 영구치, 유치 관리에 특화되어 있으며, 충치 치료 횟수 제한이 적고 교정 관련 특약 등을 추가할 수 있는 상품입니다."
+          }
+        ]
+      }
+    }
+  </script>
+
+  <!-- Google Fonts for better Korean font rendering -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS Styling -->
+  <style>
+    /* Reset and Typography */
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+      background-color: #f7f9fc; /* Soft background color */
+      color: #333;
+      word-break: keep-all; /* Korean word wrapping */
+    }
+    header {
+      background-color: #007bff; /* Vibrant blue */
+      color: white;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 0.5rem 0 1rem;
+      letter-spacing: -1px;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease, transform 0.3s ease;
+      font-size: 1.1rem;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: #ffe066;
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    main {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+      background-color: white;
+      box-shadow: 0 0 20px rgba(0,0,0,0.05);
+      border-radius: 16px;
+    }
+    h1, h2, h3 {
+      color: #003366; /* Deep navy blue */
+      font-weight: 700;
+      margin-top: 2rem;
+      padding-top: 1rem;
+    }
+    h2 {
+      font-size: 2.2rem;
+      border-bottom: 3px solid #e0f0ff;
+      padding-bottom: 1rem;
+    }
+    h3 {
+      color: #0056b3; /* Medium blue */
+      font-size: 1.6rem;
+      margin-top: 2rem;
+    }
+    p {
+      text-align: justify;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Table Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 1rem;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    th, td {
+      padding: 1.2rem;
+      border: 1px solid #e6f0ff;
+      text-align: center;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      vertical-align: middle;
+    }
+    tr:nth-child(even) {
+      background-color: #f7fbff;
+    }
+    td strong {
+      color: #0056b3;
+      font-weight: 700;
+    }
+    .table-caption {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #777;
+      text-align: center;
+    }
+
+    /* Accordion (FAQ) Styling */
+    dl dt {
+      font-weight: 700;
+      margin-top: 1rem;
+      cursor: pointer;
+      color: #0066cc;
+      background-color: #f5fafd;
+      padding: 1.2rem;
+      border-radius: 8px;
+      border-left: 5px solid #0066cc;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      font-size: 1.1rem;
+    }
+    dl dt:hover {
+      background-color: #e6f2ff;
+      transform: translateY(-2px);
+    }
+    dl dd {
+      margin: 0.5rem 0 1.5rem 1rem;
+      padding: 1rem 1.5rem;
+      border-left: 2px dashed #ccc;
+      background-color: #ffffff;
+      border-radius: 0 0 8px 8px;
+      display: none;
+    }
+    dl dt.active + dd {
+      display: block;
+    }
+
+    /* Call to Action Button */
+    .cta-button {
+      display: block;
+      background-color: #ff6600; /* Orange accent */
+      color: white;
+      font-weight: 700;
+      padding: 1.2rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      margin: 2rem auto;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      text-align: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 350px;
+    }
+    .cta-button:hover {
+      background-color: #e65c00;
+      transform: translateY(-3px);
+    }
+
+    /* Keyword Tags Styling */
+    .keyword-tags {
+      margin: 2rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .keyword-tags a {
+      background-color: #e0f0ff;
+      color: #0066cc;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .keyword-tags a:hover {
+      background-color: #b3d1ff;
+      transform: scale(1.05);
+    }
+
+    /* Footer Styling */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      font-size: 0.9rem;
+      color: #777;
+      background-color: #e0eaf1;
+      margin-top: 3rem;
+      border-top: 1px solid #d0dbe4;
+    }
+
+    /* Information Box */
+    .info-box {
+      background-color: #f0f8ff;
+      border: 1px solid #cceeff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+    .info-box strong {
+      color: #0056b3;
+    }
+
+    /* Form Styling (Dwell Time Increase) */
+    .quote-form {
+      background-color: #f9f9f9;
+      padding: 2.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      border: 1px solid #ddd;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    .form-submit-button {
+      grid-column: 1 / -1;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: background-color 0.3s;
+    }
+    .form-submit-button:hover {
+      background-color: #0056b3;
+    }
+
+    /* External Link Styling */
+    .external-link {
+      display: inline-block;
+      color: #0066cc;
+      font-weight: 500;
+      margin-top: 1rem;
+      text-decoration: underline;
+    }
+    .section-separator {
+      height: 1px;
+      background-color: #e0e0e0;
+      margin: 3rem 0;
+    }
+    .main-text {
+        font-size: 1.1rem;
+        color: #444;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      main {
+        padding: 0 1rem;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      h3 {
+        font-size: 1.4rem;
+      }
+      .quote-form {
+        grid-template-columns: 1fr;
+      }
+      .cta-button {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>치과보험금액 비교 및 치아보험 가격 견적 가이드</h1>
     <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+      <ul>
+        <li><a href="#보험소개">보험 소개</a></li>
+        <li><a href="#가격비교">가격 비교 및 견적</a></li>
+        <li><a href="#가입팁">가입 노하우</a></li>
+        <li><a href="#면책감액">면책/감액 기간</a></li>
+        <li><a href="#자주묻는질문">자주 묻는 질문</a></li>
+      </ul>
     </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+  </header>
+
+  <main>
+    <section id="보험소개">
+      <h2>치과보험금액 절약의 시작, 치아보험 가입이 필요한 이유</h2>
+      <p class="main-text">건강보험심사평가원의 통계에 따르면 <strong>치과 질환</strong>은 외래 진료 중 가장 많은 비중을 차지하는 질병 중 하나입니다. 국민건강보험이 적용되는 항목이 있지만, <strong>임플란트, 크라운, 인레이</strong> 등의 비급여 치료는 건강보험 적용이 되지 않아 환자가 전액 부담해야 합니다. 특히 임플란트 1개당 비용이 수백만 원에 달하며, 치과 치료는 한 번 시작하면 예상치 못한 고액의 <strong>치과보험금액</strong>이 발생하는 경우가 많습니다. <br><br><strong>치아보험</strong>은 이러한 고액의 치료비용을 대비하기 위한 가장 현실적인 대안입니다. 갑작스러운 치아 문제 발생 시 경제적인 부담을 크게 줄여줄 수 있으며, 정기적인 스케일링이나 충치 치료 비용도 보장받을 수 있어 일상적인 치아 관리를 위해서도 유용합니다. 저희 <strong>치과보험금액 비교 사이트</strong>는 고객님께 가장 합리적이고 투명한 <strong>치아보험 견적</strong>을 제공하여, 불필요한 지출 없이 꼭 필요한 보장만을 선택할 수 있도록 도와드립니다.</p>
+
+      <div class="keyword-tags" aria-label="연관 검색 키워드">
+        <a href="#가격비교">치과보험금액</a>
+        <a href="#가입팁">치아보험 가입</a>
+        <a href="#가격비교">치아보험 가격</a>
+        <a href="#가격비교">치아보험 견적</a>
+        <a href="#가입팁">치아보험 추천</a>
+        <a href="#가격비교">치아보험 비교</a>
+        <a href="#가격비교">치아보험 싼곳</a>
+        <a href="#가입팁">치아보험 순위</a>
+        <a href="#보험소개">임플란트 비용</a>
+        <a href="#보험소개">크라운 비용</a>
+        <a href="#면책감액">치아보험 면책기간</a>
+        <a href="#가입팁">비갱신형 치아보험</a>
+        <a href="#가격비교">치아보험 평균금액</a>
+        <a href="#가입팁">치아보험 장점</a>
+        <a href="#가입팁">치아보험 단점</a>
+        <a href="#가입팁">치아보험 가입조건</a>
+        <a href="#보험소개">어린이 치아보험</a>
+        <a href="#가격비교">내돈내산 치아보험 후기</a>
+        <a href="#가격비교">치아보험 저렴한곳</a>
+      </div>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <section id="가격비교">
+      <h2>치과보험금액, 2026년 최신 가격 비교 및 견적 산출 요인</h2>
+      <p class="main-text"><strong>치아보험 가격</strong>은 가입자의 연령, 건강 상태, 보장 범위, 면책 기간 등 다양한 요인에 따라 달라집니다. 단순히 월 <strong>치과보험금액</strong>만 보고 결정하기보다는, 자신이 원하는 치료에 대한 보장 한도와 조건을 꼼꼼히 따져봐야 합니다. 2026년 현재 시장에 출시된 다양한 <strong>치아보험 상품</strong>을 비교하고, 합리적인 <strong>치과보험금액</strong>을 산출하는 핵심 요인들을 자세히 분석해 드립니다.</p>
+
+      <h3>핵심 비교 요소 1: 보장 범위 및 한도</h3>
+      <p>치아보험은 크게 <strong>진단형</strong>과 <strong>비진단형</strong>으로 나뉩니다. 진단형은 가입 전 치과 검진을 통해 현재 치아 상태를 확인하고, 보장 한도가 높고 면책 기간이 짧은 것이 특징입니다. 비진단형은 별도의 검진 없이 고지 의무(최근 치료 이력)만으로 가입이 가능하며, <strong>치과보험금액</strong>이 상대적으로 저렴합니다. 2026년의 트렌드는 비진단형 상품이 주를 이루고 있습니다. 특히 <strong>임플란트, 크라운, 충치 치료</strong>에 대한 연간 보장 한도(개수 제한)와 <strong>치과보험금액</strong>의 연관성을 파악해야 합니다.</p>
+      <div class="info-box">
+        <h4><span style="color: #007bff;">✅ 치과보험금액의 주요 변동 요인</span></h4>
+        <ul>
+            <li><strong>갱신형 vs 비갱신형:</strong> 갱신형은 초기 <strong>치과보험금액</strong>이 저렴하지만 갱신 시점(주로 5년 또는 10년)마다 연령 증가와 손해율에 따라 보험료가 오릅니다. <strong>비갱신형 치아보험</strong>은 초기 <strong>치과보험금액</strong>이 높지만 납입 기간 동안 동일하게 유지됩니다. 장기적으로 볼 때 <strong>비갱신형</strong>이 총 비용 면에서 유리할 수 있습니다.</li>
+            <li><strong>보장 내용:</strong> <strong>임플란트 보장 금액</strong>과 <strong>크라운 보장 금액</strong>의 한도가 높을수록 <strong>치과보험금액</strong>은 상승합니다. 연간 보장 한도와 총 보장 한도를 모두 확인해야 합니다.</li>
+            <li><strong>가입 연령:</strong> 2026년 기준, 가입 연령이 높을수록 보험료가 상승합니다. 특히 40~50대의 <strong>치과보험금액</strong>이 20~30대에 비해 높게 책정되는 경향이 있습니다.</li>
+        </ul>
+      </div>
+
+      <h3>핵심 비교 요소 2: 면책 기간 및 감액 기간</h3>
+      <p>치아보험의 가장 중요한 특징 중 하나는 <strong>면책 기간</strong>과 <strong>감액 기간</strong>입니다. 보험 가입 후 일정 기간(면책 기간) 동안은 보험금 지급이 되지 않으며, 면책 기간 이후에도 일정 기간(감액 기간) 동안은 보장 금액의 50%만 지급됩니다. <strong>치과보험금액</strong>이 저렴한 상품일수록 면책 기간과 감액 기간이 길게 설정되는 경우가 많습니다. <br><br><strong>면책 기간</strong>은 일반적으로 90일(3개월)이며, <strong>감액 기간</strong>은 1년(12개월) 또는 2년(24개월)으로 설정됩니다. 가입 즉시 보장을 원한다면 면책 및 감액 기간이 짧은 상품을 선택해야 하지만, 이 경우 <strong>치과보험금액</strong>이 다소 높아집니다.</p>
+
+      <h3>치아보험 주요 상품 비교 표 (예시)</h3>
+      <p class="main-text">아래 표는 주요 치아보험 상품들을 가상으로 비교한 예시입니다. 실제 <strong>치과보험금액</strong>과 보장 조건은 보험사별, 개인별 조건에 따라 다를 수 있으므로 정확한 <strong>치아보험 견적</strong>을 받아보는 것이 중요합니다.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>상품 종류</th>
+            <th>월평균 치과보험금액 (2026년 기준)</th>
+            <th>주요 보장 내용</th>
+            <th>면책/감액 기간</th>
+            <th>추천 가입 대상</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>실속형 (A사)</strong></td>
+            <td><strong>20,000원 대</strong></td>
+            <td>충치(아말감/레진) 무제한, 스케일링 보장. 임플란트 보장 한도 낮음.</td>
+            <td>면책 90일 / 감액 1년</td>
+            <td>정기적인 치과 검진과 충치 치료를 원하는 분, <strong>치과보험금액</strong> 부담이 적은 분.</td>
+          </tr>
+          <tr>
+            <td><strong>표준형 (B사)</strong></td>
+            <td><strong>30,000원 대</strong></td>
+            <td>임플란트 100~150만원 보장(연 3개 한도), 크라운 30만원 보장(연 3개 한도)</td>
+            <td>면책 90일 / 감액 1년 또는 2년</td>
+            <td>가장 일반적인 형태의 상품. <strong>비갱신형 치아보험</strong>으로 장기 보장 희망 시 유리.</td>
+          </tr>
+          <tr>
+            <td><strong>프리미엄형 (C사)</strong></td>
+            <td><strong>40,000원 대</strong></td>
+            <td>임플란트 200만원 보장(연 3개 한도), 크라운 50만원 보장. 높은 보장 한도.</td>
+            <td>면책 90일 / 감액 1년 (짧은 편)</td>
+            <td>곧 임플란트나 크라운 치료가 필요하다고 예상되는 분, 고액의 <strong>치과 치료비</strong>를 대비하는 분.</td>
+          </tr>
+          <tr>
+            <td><strong>어린이 치아보험 (D사)</strong></td>
+            <td><strong>15,000원 대</strong></td>
+            <td>유치/영구치 충치 치료 무제한(레진) 보장. 치아 교정 특약 선택 가능.</td>
+            <td>면책 90일 (유치 무면책 특약 가능)</td>
+            <td>성장기 자녀의 충치 관리 및 영구치 관리를 위한 <strong>치과보험금액</strong> 대비.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-caption">*2026년도 치아보험 상품을 기준으로 작성되었으며, 보험사 및 개인 조건에 따라 <strong>치과보험금액</strong>은 달라질 수 있습니다.</p>
+
+      <h3>치아보험 견적 비교, 이젠 필수입니다!</h3>
+      <p class="main-text">저희 **치과보험금액 비교 사이트**는 2026년 주요 보험사들의 상품을 객관적으로 분석하여 고객님께 맞춤형 견적을 제공합니다. <strong>치아보험 가격</strong>을 결정하는 수많은 요소를 고려하여 가장 저렴하고 효율적인 상품을 제안해 드립니다. <strong>내돈내산 치아보험 후기</strong>들을 살펴보면, 충분한 비교 없이 가입했다가 정작 필요할 때 보장을 받지 못하거나 갱신 시점에 <strong>치과보험금액</strong>이 급등하여 해지하는 경우가 많습니다. <br><br><strong>치과보험금액</strong> 비교는 단순한 가격 경쟁을 넘어, 보장 내용의 차이와 나에게 맞는 상품을 찾는 과정입니다. 지금 바로 아래 버튼을 통해 <strong>무료 견적</strong>을 신청하시고, 전문가의 도움을 받아보세요.</p>
+      <a href="#견적문의" class="cta-button" aria-label="치과보험금액 무료 견적 받기">2026년 치아보험 무료 견적 받기</a>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <section id="가입팁">
+      <h2>성공적인 치아보험 가입을 위한 7가지 노하우</h2>
+      <p class="main-text">치아보험은 복잡하고 어려운 상품입니다. <strong>치과보험금액</strong>을 낮추면서도 보장을 극대화할 수 있는 현명한 가입 노하우를 소개합니다. 아래의 팁을 참고하여 <strong>치아보험 가입</strong> 시 실수를 줄이고 만족도를 높여보세요.</p>
+
+      <h3>1. 가입 시점: 빠를수록 유리하다! (feat. 면책/감액 기간)</h3>
+      <p>치아보험은 <strong>면책 기간</strong>(주로 90일)이 있기 때문에 가입 후 바로 보장을 받을 수 없습니다. 또한 <strong>감액 기간</strong>(1년~2년) 동안은 보장이 50%로 제한됩니다. 따라서 치아에 이상이 생기기 전에 미리 가입해야 합니다. <strong>치과보험금액</strong>은 연령이 증가할수록 상승하므로, 건강할 때 미리 가입하는 것이 가장 저렴하고 유리합니다. <strong>어린이 치아보험</strong>의 경우 유치 치료에 대한 면책 기간이 짧거나 없는 상품도 있으니 확인해보세요.</p>
+
+      <h3>2. 비갱신형 vs 갱신형: 장기적인 관점에서 선택하세요.</h3>
+      <p><strong>비갱신형 치아보험</strong>은 초기 보험료는 높지만 갱신 없이 납입 기간 동안 동일한 <strong>치과보험금액</strong>을 유지합니다. 갱신형은 초기 보험료가 저렴하지만 갱신 시점에 <strong>치과보험금액</strong>이 급격히 인상될 수 있습니다. 30~40대 젊은 층이라면 장기적으로 총 납입액을 절약할 수 있는 <strong>비갱신형</strong>을 고려하는 것이 좋습니다. 50대 이상이거나 단기간의 집중 보장이 필요한 경우 <strong>갱신형</strong>이 합리적일 수 있습니다. <strong>치과보험금액 비교</strong> 시 총 납입액을 계산해 보세요.</p>
+
+      <h3>3. 고지의무 (告知義務) 사항은 정확하게 알리세요.</h3>
+      <p>치아보험 가입 시 고지의무 사항(최근 1년 이내 치과 검진, 5년 이내 치료 등)을 정확하게 알리는 것이 중요합니다. 만약 고지의무 위반으로 가입했다가 추후에 보험금을 청구했을 때 보험사에서 고지 위반 사실을 알게 되면 계약이 해지될 수 있으며, <strong>치과보험금액</strong>을 돌려받지 못할 수도 있습니다. <a href="https://www.fss.or.kr/main/index.do" target="_blank" rel="noopener noreferrer" class="external-link">금융감독원(FSS) 홈페이지에서 고지의무 관련 규정 확인하기</a></p>
+
+      <h3>4. 임플란트, 크라운 보장 한도와 횟수를 확인하세요.</h3>
+      <p><strong>치아보험금액</strong>을 결정하는 가장 큰 요소는 <strong>임플란트 보장 한도</strong>입니다. 임플란트 1개당 보장 금액(예: 100만 원, 150만 원)과 연간 보장 횟수(예: 연 3개 한도)를 꼼꼼히 확인하세요. <strong>치과 치료비</strong> 중 가장 비중이 높은 항목이므로 보장 금액이 높을수록 좋습니다. 하지만 보장 금액이 높아질수록 <strong>치과보험금액</strong>도 함께 상승합니다.</p>
+
+      <h3>5. 충치 치료 (레진/인레이) 보장 횟수도 중요합니다.</h3>
+      <p>레진 치료는 국민건강보험이 적용되지 않아 비용 부담이 있습니다. <strong>치아보험</strong>에서는 레진 치료에 대한 보장 횟수(연 3~5개)나 금액 한도를 정해두는 경우가 많습니다. <strong>치과보험금액</strong>을 비교할 때 임플란트뿐만 아니라 충치 치료에 대한 보장도 꼼꼼히 확인해야 합니다.</p>
+
+      <h3>6. 치아보험 저렴한곳 찾기: 온라인 비교 채널 활용</h3>
+      <p>보험사마다 상품 구성과 <strong>치과보험금액</strong>이 천차만별입니다. 여러 보험사의 상품을 한눈에 비교할 수 있는 온라인 <strong>치과보험금액 비교 사이트</strong>를 활용하면 <strong>치아보험 싼곳</strong>을 쉽게 찾을 수 있습니다. 직접 여러 보험사를 방문하거나 전화하는 번거로움 없이 <strong>치아보험 견적</strong>을 받아볼 수 있습니다.</p>
+
+      <h3>7. 치과보험금액, 월 보험료 평균은 얼마인가요?</h3>
+      <p>2026년 기준, <strong>치아보험의 월평균 금액</strong>은 20대 기준 2~3만 원대, 40대 기준 3~4만 원대로 형성되어 있습니다. <strong>치과보험금액</strong>은 가입자의 연령, 건강 상태, 보장 범위에 따라 크게 달라지므로 정확한 개인별 견적을 받아보는 것이 중요합니다. <strong>내돈내산 치아보험 후기</strong>들을 살펴보면, 월 2만원대로도 충분한 보장을 받는 경우가 많습니다. <br><br><strong>치과보험금액</strong>을 절약하기 위한 가장 좋은 방법은 보장을 원하는 항목에 대한 명확한 기준을 세우는 것입니다. 임플란트나 크라운 등 고액 치료만 대비할 것인지, 아니면 정기적인 충치 치료까지 폭넓게 보장받을 것인지에 따라 <strong>치과보험금액</strong>이 달라집니다.</p>
+    </section>
+    
+    <div class="section-separator"></div>
+
+    <section id="면책감액">
+        <h2>면책 기간과 감액 기간: 치아보험금액 보장의 핵심 이해하기</h2>
+        <p class="main-text">치아보험을 처음 접하는 분들이 가장 헷갈려 하는 부분이 바로 <strong>면책 기간</strong>과 <strong>감액 기간</strong>입니다. 이 두 가지 기간을 이해하지 못하면 <strong>치과보험금액</strong>을 아무리 내도 보장을 받지 못하는 상황이 발생할 수 있습니다. <strong>치아보험 가입</strong> 시 반드시 확인해야 할 필수 사항입니다.</p>
+
+        <h3>1. 면책 기간 (免責期間, Waiting Period)</h3>
+        <p><strong>면책 기간</strong>은 보험 가입 후 일정 기간 동안 보장받을 수 없는 기간을 의미합니다. 이는 보험 가입자들이 이미 치과 질환을 앓고 있으면서도 고지 없이 가입하는 것을 방지하기 위한 제도입니다. 대부분의 보험사는 가입일로부터 90일(3개월)을 면책 기간으로 설정합니다. 면책 기간 중 치과 치료를 받아도 <strong>치과보험금액</strong>을 보장받을 수 없습니다.</p>
+        <div class="info-box">
+            <h4><span style="color: #007bff;">✅ 면책 기간의 중요성</span></h4>
+            <p><strong>치아보험</strong>의 <strong>면책 기간</strong>은 상품별로 다를 수 있습니다. 일반적인 충치 치료(인레이, 레진 등)는 90일 면책 기간을 적용하지만, <strong>임플란트</strong>나 <strong>크라운</strong> 등 보철 치료는 180일(6개월) 또는 365일(1년)로 더 길게 설정되기도 합니다. 면책 기간이 짧은 상품을 선택하면 <strong>치과보험금액</strong>이 높습니다.</p>
+        </div>
+
+        <h3>2. 감액 기간 (減額期間, Reduction Period)</h3>
+        <p><strong>감액 기간</strong>은 면책 기간이 끝난 후부터 시작되는 기간으로, 보험금 전액이 아닌 일부(주로 50%)만 지급되는 기간을 말합니다. <strong>치과보험금액</strong>의 50%만 보장받을 수 있으므로 주의해야 합니다. 감액 기간은 보통 1년(12개월) 또는 2년(24개월)으로 설정되며, 감액 기간이 끝난 후부터 100% 보장을 받을 수 있습니다.</p>
+        <p>예를 들어, <strong>치아보험 가입</strong> 후 1년 6개월이 지난 시점에 <strong>임플란트 치료</strong>를 받았다면, 면책 기간 90일은 지났지만 감액 기간 24개월 중이므로 보장 금액의 50%만 지급받게 됩니다. <br><br><strong>치과보험금액</strong>을 비교할 때 <strong>면책 기간</strong>과 <strong>감액 기간</strong>을 반드시 확인하여 자신에게 유리한 상품을 선택해야 합니다. <strong>치과보험금액</strong>이 저렴한 상품들은 면책 기간과 감액 기간이 길게 설정되는 경우가 많습니다.</p>
+        <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=230635&efYd=20200805#0000" target="_blank" rel="noopener noreferrer" class="external-link">보험 표준약관(법제처)에서 면책/감액 기간 관련 법률 확인하기</a>
+        <a href="https://namu.wiki/w/%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98" target="_blank" rel="noopener noreferrer" class="external-link">나무위키에서 치아보험의 면책기간 등 기본 정보 더 알아보기</a>
+    </section>
+    
+    <div class="section-separator"></div>
+
+    <section id="자주묻는질문">
+      <h2>자주 묻는 질문 (FAQ) - 치아보험금액 관련</h2>
+      <dl>
+        <dt tabindex="0" aria-expanded="false"><strong>Q. 치아보험 가입 시 고지해야 하는 사항은 무엇인가요?</strong></dt>
+        <dd>주요 고지 의무는 '최근 1년 이내 치과 검진/치료 여부', '최근 5년 이내 충치, 잇몸 질환 등으로 인한 치료나 발치 여부', '현재 틀니나 임플란트 착용 여부' 등입니다. 정확한 고지가 이루어져야 추후 보험금 지급에 문제가 발생하지 않습니다. 고지 사항에 대한 내용이 궁금하시면 <strong>치과보험금액 비교 사이트</strong> 전문가에게 문의하세요.
+        <a href="https://www.consumer.go.kr/consumer/main.do" target="_blank" rel="noopener noreferrer" class="external-link">한국소비자원 홈페이지에서 보험 분쟁 사례 확인하기</a></dd>
+
+        <dt tabindex="0" aria-expanded="false"><strong>Q. 임플란트를 이미 한 치아도 보장받을 수 있나요?</strong></dt>
+        <dd>아니요. 이미 상실된 치아에 대해서는 보장이 되지 않습니다. <strong>치아보험</strong>은 가입 시점 이후 새로 발생한 치아 질환에 대해 보장하는 것을 원칙으로 합니다. 임플란트가 필요하다고 진단받은 상태에서 가입하는 것도 고지 의무 위반이 될 수 있습니다. <strong>치과보험금액</strong>을 미리 납입해도 보장받지 못할 수 있습니다.</dd>
+
+        <dt tabindex="0" aria-expanded="false"><strong>Q. 어린이 치아보험은 성인 치아보험과 어떤 차이가 있나요?</strong></dt>
+        <dd>어린이 치아보험은 유치(젖니)와 영구치 관리에 중점을 둡니다. 특히 유치에 대한 충치 치료(레진)는 <strong>면책 기간</strong> 없이 보장하는 상품도 있으며, 성인과 달리 충치 치료 횟수 제한이 적은 경우가 많습니다. <strong>치과보험금액</strong>도 성인보다 저렴하며, 치아교정 관련 특약도 선택할 수 있습니다.</dd>
+
+        <dt tabindex="0" aria-expanded="false"><strong>Q. 치과보험금액이 저렴한 상품이 무조건 좋은가요?</strong></dt>
+        <dd>단순히 <strong>치과보험금액</strong>이 저렴하다고 해서 좋은 상품은 아닙니다. <strong>치아보험 싼곳</strong>을 찾으려다가 보장 한도가 너무 낮거나 <strong>면책 기간</strong>과 <strong>감액 기간</strong>이 긴 상품을 선택할 수 있습니다. 예를 들어, <strong>치과보험금액</strong>은 저렴하지만 임플란트 보장이 연 1개만 가능하다면 고액 치료 시에 충분한 대비가 되지 못합니다. 보장 범위와 <strong>치과보험금액</strong>을 균형 있게 고려해야 합니다.</dd>
+        
+        <dt tabindex="0" aria-expanded="false"><strong>Q. 치아보험 가입 후 언제부터 보장받을 수 있나요?</strong></dt>
+        <dd>가입 후 <strong>면책 기간</strong>(주로 90일)이 지난 후부터 보장이 시작됩니다. 또한 임플란트나 크라운 등 보철 치료는 <strong>감액 기간</strong>(1년~2년)이 적용되어 일정 기간 동안은 50%만 보장받습니다. <strong>치과보험금액</strong> 납입과 별개로 보장 개시일이 정해져 있으니, 가입 전 약관을 반드시 확인해야 합니다.</dd>
+      </dl>
+    </section>
+    
+    <div class="section-separator"></div>
+
+    <section id="견적문의">
+      <h2>2026년 치과보험금액 무료 견적 신청</h2>
+      <p class="main-text">내 치아 상태에 맞는 <strong>치아보험 상품</strong>을 찾으려면 정확한 <strong>치과보험금액</strong> 비교가 필수입니다. 아래 견적 양식에 고객님의 정보를 입력해 주시면, 전문가가 2026년 최신 보험 상품을 기준으로 가장 합리적인 <strong>치과보험금액 견적</strong>을 찾아드립니다.</p>
+
+      <div class="quote-form">
+        <div class="form-group">
+          <label for="name">이름:</label>
+          <input type="text" id="name" placeholder="이름을 입력해주세요" required>
+        </div>
+        <div class="form-group">
+          <label for="birthdate">생년월일:</label>
+          <input type="text" id="birthdate" placeholder="예: 19901010" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">연락처:</label>
+          <input type="tel" id="phone" placeholder="예: 010-1234-5678" required>
+        </div>
+        <div class="form-group">
+            <label for="gender">성별:</label>
+            <select id="gender" required>
+              <option value="">선택</option>
+              <option value="male">남성</option>
+              <option value="female">여성</option>
+            </select>
+          </div>
+        <div class="form-group">
+          <label for="coverage">희망 보장 금액 (임플란트):</label>
+          <select id="coverage" required>
+            <option value="">선택</option>
+            <option value="100">100만원</option>
+            <option value="150">150만원</option>
+            <option value="200">200만원 이상</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="type">갱신형/비갱신형 선택:</label>
+          <select id="type" required>
+            <option value="">선택</option>
+            <option value="renewal">갱신형 (저렴한 초기 <strong>치과보험금액</strong>)</option>
+            <option value="nonrenewal">비갱신형 (장기적으로 안정적인 <strong>치과보험금액</strong>)</option>
+          </select>
+        </div>
+        <div class="form-group">
+            <label for="history">최근 1년 이내 치과 치료 여부:</label>
+            <select id="history" required>
+              <option value="no">없음</option>
+              <option value="yes">있음</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="consultation">문의 내용:</label>
+            <textarea id="consultation" rows="3" placeholder="궁금한 점을 자세히 남겨주세요"></textarea>
+          </div>
+        <button type="submit" class="form-submit-button">무료 견적 신청 및 상담 요청</button>
+      </div>
+
+      <p class="main-text">저희 **치과보험금액 비교 사이트**는 고객님의 새로운 건강한 삶을 응원하며, 언제나 최고의 서비스로 보답하겠습니다.</p>
+    </section>
+  </main>
+
+  <script>
+    // FAQ 아코디언 기능 (접기/펼치기)
+    document.querySelectorAll('dl dt').forEach((dt) => {
+      dt.addEventListener('click', () => {
+        const expanded = dt.getAttribute('aria-expanded') === 'true' || false;
+        dt.setAttribute('aria-expanded', !expanded);
+        dt.classList.toggle('active');
+      });
+      dt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          dt.click();
+        }
+      });
+    });
+  </script>
+
+  
